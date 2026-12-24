@@ -165,7 +165,7 @@
     </div>
   </article>
 
-  <!-- STORY: one EC2, many outbound IPs (Abhishek) -->
+  <!-- STORY: one EC2, many outbound IPs -->
   <article class="case c-violet reveal" id="one-server-many-ips">
     <div class="case-top"></div>
     <div class="case-body">
@@ -176,7 +176,6 @@
         <p>The platform connected to an external service that checks the source IP of every request against an address registered for each client. A mismatch means rejection. Giving every user their own server would have multiplied cost and maintenance. The obvious shortcut of binding each request to an IP in code looks right but silently fails on a server with several network interfaces.</p>
         <p>We set up one instance with multiple network interfaces and a mix of IPv4 and IPv6 addresses to keep costs down. Each address got its own routing rules, so its traffic leaves through the right interface. We then tracked down three failures that only appear in production: silently rejected routes, a periodic network announcement that scrambled IPv6 traffic every half hour, and an overnight system update that dropped addresses. Finally we added a self-healing check that restores the setup within minutes if anything drifts, plus a test that proves every user's traffic leaves from the right address.</p>
         <p class="stack">AWS EC2 · ENIs · IPv4/IPv6 · Linux policy routing · netplan · systemd · Node.js</p>
-        <a class="writeup" href="https://medium.com/@abhishektiwari342123/how-i-ran-30-users-from-one-ec2-instance-each-with-their-own-registered-outbound-ip-e2a2aa7ab98a" target="_blank" rel="noopener">Read the engineering write-up ↗ <span>by Abhishek Tiwari</span></a>
       </div>
       <div class="results">
         <h3>What it delivered</h3>
