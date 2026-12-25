@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Records Search — Zarvatech</title>
+<meta name="description" content="One search box for years of scanned files. It looks inside the pages, forgives spelling mistakes, and opens the page you need.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B1020">
+<link rel="canonical" href="https://zarvatech.in/products/records-search.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zarvatech">
+<meta property="og:title" content="Records Search — Zarvatech">
+<meta property="og:description" content="One search box for years of scanned files. It looks inside the pages, forgives spelling mistakes, and opens the page you need.">
+<meta property="og:url" content="https://zarvatech.in/products/records-search.html">
+<meta property="og:image" content="https://zarvatech.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../products/product.css">
+<style>
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin-bottom:12px}
+.find input,.find select{min-height:48px;border-radius:12px;border:1px solid var(--night-line);background:var(--night-2);padding:0 16px;font-size:16px;min-width:0}
+.find select option{color:#0B1020}
+.hits{display:grid;gap:10px;align-content:start;min-height:330px;margin-top:14px}
+.hit-b{display:block;width:100%;text-align:left;background:var(--night-2);border:1px solid transparent;border-radius:12px;padding:14px 16px;cursor:pointer;animation:pop .4s var(--ease) backwards;animation-delay:var(--d,0s)}
+.hit-b:hover{border-color:var(--night-line)}
+.hit-b[aria-pressed=true]{border-color:var(--accent-night)}
+.hit-b b{display:block;font-weight:500;font-size:16px}
+.hit-b span{font-size:14px;color:var(--on-night-2)}
+.sheet{background:#F5F5F1;color:#0B1020;border-radius:8px;padding:26px 28px;min-height:380px;font-size:15.5px;transform:rotate(-.6deg);margin-top:14px}
+.sheet h3{font-size:20px;letter-spacing:-.01em;margin-bottom:2px}
+.sheet small{font-size:14px;color:#626979}
+.sheet p{margin-top:18px;line-height:1.75}
+.sheet mark{background:#C9CEFF;color:#0B1020}
+.sheet i{display:block;height:8px;border-radius:4px;background:#DCDCD3;margin-top:14px}
+@media(max-width:640px){.find{grid-template-columns:1fr 1fr}.find input{grid-column:1/-1}.hits,.sheet{min-height:0}}
+</style>
+</head>
+<body>
+<div class="nav-bar" id="navBar">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="links">
+      <a href="../index.html#services">Services</a>
+      <a href="../work.html" class="active">Products</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#faq">FAQ</a>
+    </div>
+    <a class="btn btn-dark btn-sm" href="../index.html#contact">Start a project</a>
+  </nav>
+</div>
+<main class="wrap">
+  <header class="p-hero">
+    <a class="back" href="../work.html">← All products</a>
+    <h1>Records Search</h1>
+    <div><p class="say">One search box for years of scanned files. It looks inside the pages, forgives spelling mistakes, and opens the page you need.</p><div class="acts"><a class="btn btn-dark" href="#demo">Try the demo</a><a class="btn btn-line" href="mailto:info@zarvatech.in?subject=Records%20Search%20pilot">Ask about a pilot</a></div></div>
+  </header>
+
+  <section class="stage" id="demo" aria-label="Records Search concept demo">
+    <div class="stage-bar"><span><b>Concept demo.</b> Everything here is made-up data.</span><div class="ctl"><button class="chip" type="button" data-pause>Pause</button><button class="chip" type="button" data-replay>Replay</button></div></div>
+    <div class="stage-in">
+<div class="find">
+  <input id="q" type="text" aria-label="Search the sample records" placeholder="Search the sample records" autocomplete="off" spellcheck="false">
+  <select id="yr" aria-label="Year"><option value="">Any year</option></select>
+  <select id="dp" aria-label="Department"><option value="">Any department</option></select>
+</div>
+<div class="row-chips" id="tries"></div>
+<div class="cols">
+  <div class="hits" id="hits" aria-live="polite"></div>
+  <div class="sheet" id="sheet"></div>
+</div>
+    </div>
+    <p class="demo-note">This simulation runs in your browser to show the idea. It isn’t a finished product, and we would build yours from scratch.</p>
+  </section>
+
+  <section class="p-sec">
+    <h2 class="h2 reveal">How it would work</h2>
+    <ol class="how">
+      <li class="reveal"><h3>Scans become text</h3><p>Each page is read by software so its words can be searched, while the original scan is kept.</p></li>
+      <li class="reveal"><h3>Spelling can be wrong</h3><p>Close matches count, which helps with typing slips and with errors left by scanning.</p></li>
+      <li class="reveal"><h3>The page opens</h3><p>Results lead to the exact page with the matching words marked, not just to a file.</p></li>
+    </ol>
+  </section>
+
+  <section class="p-sec two">
+    <div class="reveal"><h2 class="h2">What it can include</h2><ul><li>Filters for year, department and type</li><li>Logins, so people see only what they should</li><li>Export of a result list to Excel</li><li>Hosting on your own servers</li></ul></div>
+    <div class="reveal"><h2 class="h2">What we’d settle first</h2><p style="margin-top:22px">Scan quality matters most. We would start with a sample of your own records, including the worst ones, and agree on what a good result looks like before a full rollout.</p></div>
+  </section>
+
+  <section class="p-cta reveal">
+    <div><h2 class="h2">Start with a small pilot</h2><p>Tell us about your situation. We’ll reply with what a first version could cover, and put the scope, timeline and cost in writing before any work starts.</p></div>
+    <a class="btn btn-accent" href="mailto:info@zarvatech.in?subject=Records%20Search%20pilot">Email info@zarvatech.in</a>
+  </section>
+  <nav class="p-next" aria-label="More products"><a href="private-ai-assistant.html">← Private AI Assistant</a><a href="digital-approvals.html">Digital Approvals →</a></nav>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="foot-links"><a href="../work.html">Products</a><a href="mailto:info@zarvatech.in">info@zarvatech.in</a><a href="https://wa.me/917008432240" target="_blank" rel="noopener">WhatsApp +91 70084 32240</a></div>
+    <span>© 2026 Zarvatech</span>
+  </div>
+</footer>
+<script src="../products/product.js"></script>
+<script>
+(function(){
+var R = [
+  ['Water supply repair order', 2019, 'Works', 14, 'The main water supply line near the market road must be repaired within ten days.'],
+  ['Street light contract', 2021, 'Works', 3, 'The contractor will replace forty street light fittings and maintain them for two years.'],
+  ['School roof inspection', 2020, 'Education', 8, 'The roof of the primary school leaks in two rooms and needs a new covering.'],
+  ['Library book purchase', 2018, 'Education', 2, 'Approval is given to purchase three hundred books for the town library.'],
+  ['Vaccination camp notice', 2021, 'Health', 1, 'A vaccination camp will be held at the health centre on the first Monday.'],
+  ['Clinic water tank', 2020, 'Health', 5, 'The clinic requests a larger water tank because supply is cut most afternoons.'],
+  ['Land survey report', 2019, 'Revenue', 22, 'The survey found that the boundary stones on the north side had been moved.'],
+  ['Property tax receipt book', 2018, 'Revenue', 41, 'Receipts for property tax must be numbered and entered on the same day.']
+].map(function(r){ return {t:r[0], y:r[1], d:r[2], p:r[3], x:r[4]}; });
+var q = document.getElementById('q'), yr = document.getElementById('yr'), dp = document.getElementById('dp');
+var hits = document.getElementById('hits'), sheet = document.getElementById('sheet'), tries = document.getElementById('tries');
+function opts(sel, vals){ vals.filter(function(v, i){ return vals.indexOf(v) === i; }).sort().forEach(function(v){ sel.append(new Option(v, v)); }); }
+opts(yr, R.map(function(r){ return r.y; })); opts(dp, R.map(function(r){ return r.d; }));
+
+// How many single-letter edits separate two words (swapped neighbours count once)
+function edits(a, b){
+  var m = [], i, j;
+  for (i = 0; i <= a.length; i++) m[i] = [i];
+  for (j = 0; j <= b.length; j++) m[0][j] = j;
+  for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++){
+    m[i][j] = Math.min(m[i-1][j] + 1, m[i][j-1] + 1, m[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) m[i][j] = Math.min(m[i][j], m[i-2][j-2] + 1);
+  }
+  return m[a.length][b.length];
+}
+function match(term, word){
+  word = word.toLowerCase();
+  if (word.indexOf(term) === 0) return 1;
+  return term.length > 3 && edits(term, word) <= (term.length > 7 ? 2 : 1) ? .7 : 0;
+}
+function words(s){ return s.match(/[A-Za-z0-9]+/g) || []; }
+function terms(){ return words(q.value.toLowerCase()).filter(function(t){ return t.length > 1; }); }
+function paint(node, text, ts){
+  text.split(/([A-Za-z0-9]+)/).forEach(function(w){
+    node.append(ts.some(function(t){ return /[A-Za-z0-9]/.test(w) && match(t, w); }) ? el('mark', '', w) : w);
+  });
+}
+function open(r, ts){
+  sheet.textContent = '';
+  sheet.append(el('h3', '', r.t), el('small', '', r.d + ', ' + r.y + ', page ' + r.p));
+  [92, 78].forEach(function(w){ var i = el('i'); i.style.width = w + '%'; sheet.append(i); });
+  var p = el('p'); paint(p, r.x, ts); sheet.append(p);
+  [88, 95, 60].forEach(function(w){ var i = el('i'); i.style.width = w + '%'; sheet.append(i); });
+}
+function search(){
+  var ts = terms(); hits.textContent = '';
+  var out = R.map(function(r){
+    var ws = words(r.t + ' ' + r.x);
+    var each = ts.map(function(t){ return Math.max.apply(null, ws.map(function(w){ return match(t, w); })); });
+    return {r:r, s: each.length && Math.min.apply(null, each) > 0 ? each.reduce(function(a, b){ return a + b; }, 0) : 0};
+  }).filter(function(o){ return o.s && (!yr.value || o.r.y == yr.value) && (!dp.value || o.r.d === dp.value); })
+    .sort(function(a, b){ return b.s - a.s; });
+  if (!out.length){
+    hits.append(el('p', 'status', ts.length ? 'No sample record matches. There are only eight here, so try “school roof” or “tax”.' : 'Type a word, or pick one above. Spelling mistakes are fine.'));
+    sheet.textContent = ''; sheet.append(el('small', '', 'The matching page opens here.')); return;
+  }
+  out.forEach(function(o, i){
+    var b = el('button', 'hit-b'); b.type = 'button'; b.style.setProperty('--d', i * .07 + 's');
+    b.append(el('b', '', o.r.t), el('span', '', o.r.d + ', ' + o.r.y + ', page ' + o.r.p));
+    b.setAttribute('aria-pressed', i === 0);
+    b.onclick = function(){ [].forEach.call(hits.children, function(c){ c.setAttribute('aria-pressed', c === b); }); open(o.r, ts); };
+    hits.append(b);
+  });
+  open(out[0].r, ts);
+}
+function user(){ demo.run(async function(){ search(); }); }
+q.oninput = yr.onchange = dp.onchange = user;
+['watre suply', 'libary', 'scool roof', 'tax'].forEach(function(w){
+  var b = el('button', 'chip', w); b.type = 'button';
+  b.onclick = function(){ q.value = w; yr.value = dp.value = ''; user(); }; tries.append(b);
+});
+search();
+var demo = Demo(async function(sleep){
+  yr.value = dp.value = q.value = ''; search(); await sleep(700);
+  await demo.type(sleep, q, 'watre suply', 90); search(); await sleep(3200);
+  dp.value = 'Health'; search(); await sleep(3000);
+  dp.value = ''; q.value = ''; search();
+  await demo.type(sleep, q, 'scool roof', 90); search();
+});
+})();
+</script>
+</body>
+</html>

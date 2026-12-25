@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Approvals — Zarvatech</title>
+<meta name="description" content="Requests move from desk to desk on screen instead of on paper. Everyone can see where a request is and who has it.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B1020">
+<link rel="canonical" href="https://zarvatech.in/products/digital-approvals.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zarvatech">
+<meta property="og:title" content="Digital Approvals — Zarvatech">
+<meta property="og:description" content="Requests move from desk to desk on screen instead of on paper. Everyone can see where a request is and who has it.">
+<meta property="og:url" content="https://zarvatech.in/products/digital-approvals.html">
+<meta property="og:image" content="https://zarvatech.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../products/product.css">
+<style>
+.form{display:grid;gap:14px}
+.fld{border-bottom:1px solid var(--night-line);padding-bottom:10px}
+.fld span{display:block;font-size:14px;color:var(--on-night-2)}
+.fld b{display:block;min-height:26px;font-size:17px;font-weight:500}
+.rail{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:66px 0 26px;text-align:center;font-size:14.5px;color:var(--on-night-2)}
+.rail::before,.rail::after{content:"";position:absolute;left:12.5%;top:7px;height:2px;width:75%;background:var(--night-line)}
+.rail::after{background:var(--accent-night);width:calc(var(--at)*25%);transition:width .8s var(--ease)}
+.rail div::before{content:"";display:block;position:relative;z-index:1;width:16px;height:16px;border-radius:50%;background:var(--night-2);border:2px solid var(--night-line);margin:0 auto 10px;transition:.4s}
+.rail div.on{color:var(--on-night)}
+.rail div.on::before{background:var(--accent-night);border-color:var(--accent-night)}
+.slip{position:absolute;z-index:2;top:-56px;left:calc(12.5% + var(--at)*25%);transform:translateX(-50%);background:#F5F5F1;color:#0B1020;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:500;white-space:nowrap;transition:left .8s var(--ease),background .3s}
+.slip.back{background:#F5B65B}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#log{min-height:196px;align-content:start}
+@media(max-width:640px){.rail{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="nav-bar" id="navBar">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="links">
+      <a href="../index.html#services">Services</a>
+      <a href="../work.html" class="active">Products</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#faq">FAQ</a>
+    </div>
+    <a class="btn btn-dark btn-sm" href="../index.html#contact">Start a project</a>
+  </nav>
+</div>
+<main class="wrap">
+  <header class="p-hero">
+    <a class="back" href="../work.html">← All products</a>
+    <h1>Digital Approvals</h1>
+    <div><p class="say">Requests move from desk to desk on screen instead of on paper. Everyone can see where a request is and who has it.</p><div class="acts"><a class="btn btn-dark" href="#demo">Try the demo</a><a class="btn btn-line" href="mailto:info@zarvatech.in?subject=Digital%20Approvals%20pilot">Ask about a pilot</a></div></div>
+  </header>
+
+  <section class="stage" id="demo" aria-label="Digital Approvals concept demo">
+    <div class="stage-bar"><span><b>Concept demo.</b> Everything here is made-up data.</span><div class="ctl"><button class="chip" type="button" data-pause>Pause</button><button class="chip" type="button" data-replay>Replay</button></div></div>
+    <div class="stage-in">
+<div class="cols" style="margin-bottom:24px">
+  <div class="panel"><h2>Purchase request</h2>
+    <div class="form"><div class="fld"><span>Item</span><b id="f0"></b></div><div class="fld"><span>Department</span><b id="f1"></b></div><div class="fld"><span>Amount</span><b id="f2"></b></div></div>
+  </div>
+  <div class="panel"><h2>History, saved at every step</h2><ol class="log" id="log" aria-live="polite"></ol></div>
+</div>
+<div class="panel">
+  <h2 id="who">Where the request is now</h2>
+  <div class="rail" id="rail" style="--at:0"><div>Submitted</div><div>Checked</div><div>Approved</div><div>Filed</div><span class="slip" id="slip">Request 24</span></div>
+  <div class="acts"><button class="chip go" type="button" id="ok">Move forward</button><button class="chip" type="button" id="no">Send back</button><button class="chip" type="button" id="new">New request</button></div>
+</div>
+    </div>
+    <p class="demo-note">This simulation runs in your browser to show the idea. It isn’t a finished product, and we would build yours from scratch.</p>
+  </section>
+
+  <section class="p-sec">
+    <h2 class="h2 reveal">How it would work</h2>
+    <ol class="how">
+      <li class="reveal"><h3>We map one process</h3><p>We follow a real request with your staff and note each step, delay and exception.</p></li>
+      <li class="reveal"><h3>Forms replace paper</h3><p>People fill in a form once. It goes to the right person without anyone carrying it.</p></li>
+      <li class="reveal"><h3>Every step is kept</h3><p>Approvals, returns and reasons are saved with a name and a time.</p></li>
+    </ol>
+  </section>
+
+  <section class="p-sec two">
+    <div class="reveal"><h2 class="h2">What it can include</h2><ul><li>Steps that match your own rules</li><li>Reminders for requests that have stopped</li><li>Reasons recorded when something is sent back</li><li>Reports on where time is lost</li></ul></div>
+    <div class="reveal"><h2 class="h2">What we’d settle first</h2><p style="margin-top:22px">We would begin with a single process and run it beside the paper version for a short time. Legal requirements for signatures and record keeping need checking for your case.</p></div>
+  </section>
+
+  <section class="p-cta reveal">
+    <div><h2 class="h2">Start with a small pilot</h2><p>Tell us about your situation. We’ll reply with what a first version could cover, and put the scope, timeline and cost in writing before any work starts.</p></div>
+    <a class="btn btn-accent" href="mailto:info@zarvatech.in?subject=Digital%20Approvals%20pilot">Email info@zarvatech.in</a>
+  </section>
+  <nav class="p-next" aria-label="More products"><a href="records-search.html">← Records Search</a><a href="accounts-payroll.html">Accounts &amp; Payroll →</a></nav>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="foot-links"><a href="../work.html">Products</a><a href="mailto:info@zarvatech.in">info@zarvatech.in</a><a href="https://wa.me/917008432240" target="_blank" rel="noopener">WhatsApp +91 70084 32240</a></div>
+    <span>© 2026 Zarvatech</span>
+  </div>
+</footer>
+<script src="../products/product.js"></script>
+<script>
+(function(){
+var F = [0,1,2].map(function(i){ return document.getElementById('f' + i); });
+var log = document.getElementById('log'), rail = document.getElementById('rail'), slip = document.getElementById('slip'), who = document.getElementById('who');
+var okB = document.getElementById('ok'), noB = document.getElementById('no');
+var S = ['Meera submitted the request', 'Office desk checked the request', 'Department head approved it', 'Filed and closed'];
+var N = ['Waiting for the office desk', 'Waiting for the department head', 'Ready to file', 'Finished. Nothing left to chase'];
+var REQ = [['Office printer','Records','₹18,500'], ['Six desk chairs','Front office','₹21,000'], ['Projector','Training','₹34,000']];
+var at = 0, mins = 0, n = 0;
+function clock(){ mins += 7 + (mins % 5) * 9; var m = 600 + mins; return ('0' + Math.floor(m / 60) % 24).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
+function note(t, cls){ var li = el('li'); li.append(el('time', '', clock()), el('span', cls || '', t)); log.append(li); if (log.children.length > 6) log.firstChild.remove(); }
+function draw(){
+  rail.style.setProperty('--at', at);
+  [].forEach.call(rail.querySelectorAll('div'), function(d, i){ d.classList.toggle('on', i <= at); });
+  who.textContent = N[at]; okB.disabled = at === 3; noB.disabled = at === 0 || at === 3;
+}
+function go(){ if (at < 3){ at++; slip.classList.remove('back'); note(S[at]); draw(); } }
+function back(){ if (at > 0 && at < 3){ at = 0; slip.classList.add('back'); note('Sent back: please attach a second quote', 't-warn'); draw(); } }
+async function start(sleep){
+  var r = REQ[n++ % REQ.length]; at = 0; mins = 0; log.textContent = ''; slip.classList.remove('back');
+  slip.textContent = 'Request ' + (23 + n); F.forEach(function(f){ f.textContent = ''; }); draw(); okB.disabled = true; who.textContent = 'Filling in the form';
+  for (var i = 0; i < 3; i++){ await demo.type(sleep, F[i], r[i], 45); await sleep(180); }
+  note(S[0]); draw();
+}
+function act(f){ return function(){ demo.run(async function(){
+  if (!log.children.length){ F.forEach(function(x, i){ x.textContent = REQ[(n + 2) % 3][i]; }); note(S[0]); }
+  f();
+}); }; }
+okB.onclick = act(go); noB.onclick = act(back);
+document.getElementById('new').onclick = function(){ demo.run(start); };
+draw();
+var demo = Demo(async function(sleep){
+  n = 0; await start(sleep); await sleep(1300); go(); await sleep(1600); back(); await sleep(2000);
+  note('Meera added a second quote'); await sleep(1100); go(); await sleep(1300); go(); await sleep(1300); go();
+});
+})();
+</script>
+</body>
+</html>

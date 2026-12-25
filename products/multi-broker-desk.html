@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Broker Desk — Zarvatech</title>
+<meta name="description" content="See live prices, holdings and orders from several brokers on one screen, with a clear record of what was sent and what wasn’t.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B1020">
+<link rel="canonical" href="https://zarvatech.in/products/multi-broker-desk.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zarvatech">
+<meta property="og:title" content="Multi-Broker Desk — Zarvatech">
+<meta property="og:description" content="See live prices, holdings and orders from several brokers on one screen, with a clear record of what was sent and what wasn’t.">
+<meta property="og:url" content="https://zarvatech.in/products/multi-broker-desk.html">
+<meta property="og:image" content="https://zarvatech.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../products/product.css">
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-bottom:24px}
+.px{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.px b{font-size:34px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:230px}
+.bk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--night-line);font-size:15px}
+.bk span:first-child::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--good);margin-right:10px}
+.bk.off span:first-child::before{background:var(--bad)}
+.bk .num{margin-left:auto}
+.all{display:flex;justify-content:space-between;padding:14px 0 0;font-weight:500}
+.tick{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:960px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="nav-bar" id="navBar">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="links">
+      <a href="../index.html#services">Services</a>
+      <a href="../work.html" class="active">Products</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#faq">FAQ</a>
+    </div>
+    <a class="btn btn-dark btn-sm" href="../index.html#contact">Start a project</a>
+  </nav>
+</div>
+<main class="wrap">
+  <header class="p-hero">
+    <a class="back" href="../work.html">← All products</a>
+    <h1>Multi-Broker Desk</h1>
+    <div><p class="say">See live prices, holdings and orders from several brokers on one screen, with a clear record of what was sent and what wasn’t.</p><div class="acts"><a class="btn btn-dark" href="#demo">Try the demo</a><a class="btn btn-line" href="mailto:info@zarvatech.in?subject=Multi-Broker%20Desk%20pilot">Ask about a pilot</a></div></div>
+  </header>
+
+  <section class="stage" id="demo" aria-label="Multi-Broker Desk concept demo">
+    <div class="stage-bar"><span><b>Concept demo.</b> Everything here is made-up data.</span><div class="ctl"><button class="chip" type="button" data-pause>Pause</button><button class="chip" type="button" data-replay>Replay</button></div></div>
+    <div class="stage-in">
+<div class="top">
+  <div class="panel"><h2>Sample share, made-up prices</h2><div class="px"><b id="px"></b><span class="num" id="chg"></span></div><canvas id="cv" role="img" aria-label="Line chart of made-up prices moving over time"></canvas></div>
+  <div class="panel"><h2>Shares held with each broker</h2><div id="bk"></div><div class="all"><span>All brokers</span><span class="num" id="all" style="font-size:16px;color:inherit"></span></div></div>
+</div>
+<div class="cols">
+  <div class="panel"><h2>Place a pretend order</h2><div class="row-chips" id="pick" role="group" aria-label="Broker"></div><div class="tick"><button class="chip go" type="button" id="buy">Buy 10</button><button class="chip" type="button" id="sell">Sell 10</button><button class="chip" type="button" id="cut">Disconnect broker B</button></div></div>
+  <div class="panel"><h2>Order record</h2><ol class="log" id="log" aria-live="polite" style="min-height:150px;align-content:start"></ol></div>
+</div>
+    </div>
+    <p class="demo-note">This simulation runs in your browser to show the idea. It isn’t a finished product, and we would build yours from scratch.</p>
+  </section>
+
+  <section class="p-sec">
+    <h2 class="h2 reveal">How it would work</h2>
+    <ol class="how">
+      <li class="reveal"><h3>Connect your brokers</h3><p>We use the official connection each broker provides, with your permission.</p></li>
+      <li class="reveal"><h3>See one picture</h3><p>Holdings are added up across accounts, and prices update as they arrive.</p></li>
+      <li class="reveal"><h3>Know what happened</h3><p>Each order is recorded. If a broker is disconnected, the order is stopped and you are told.</p></li>
+    </ol>
+  </section>
+
+  <section class="p-sec two">
+    <div class="reveal"><h2 class="h2">What it can include</h2><ul><li>Combined holdings and order history</li><li>Clear warnings when a connection drops</li><li>Limits you set before orders go out</li><li>Exports for your records</li></ul></div>
+    <div class="reveal"><h2 class="h2">What we’d settle first</h2><p style="margin-top:22px">We build software and don’t give trading advice. Broker approval and the rules for automated trading would need to be settled before any live orders.</p></div>
+  </section>
+
+  <section class="p-cta reveal">
+    <div><h2 class="h2">Start with a small pilot</h2><p>Tell us about your situation. We’ll reply with what a first version could cover, and put the scope, timeline and cost in writing before any work starts.</p></div>
+    <a class="btn btn-accent" href="mailto:info@zarvatech.in?subject=Multi-Broker%20Desk%20pilot">Email info@zarvatech.in</a>
+  </section>
+  <nav class="p-next" aria-label="More products"><a href="fixed-ip-gateway.html">← Fixed IP Gateway</a><a href="safe-database-move.html">Safe Database Move →</a></nav>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="foot-links"><a href="../work.html">Products</a><a href="mailto:info@zarvatech.in">info@zarvatech.in</a><a href="https://wa.me/917008432240" target="_blank" rel="noopener">WhatsApp +91 70084 32240</a></div>
+    <span>© 2026 Zarvatech</span>
+  </div>
+</footer>
+<script src="../products/product.js"></script>
+<script>
+(function(){
+var H = [40, 25, 60], on, held, sel = 0, no;
+var pts = [], price = 250, seed = 7;
+function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+function next(){ price = Math.max(215, Math.min(285, price + (rnd() - .5) * 2.6 + (250 - price) * .012)); pts.push(price); if (pts.length > 140) pts.shift(); }
+for (var i = 0; i < 140; i++) next();
+var cv = document.getElementById('cv'), g = cv.getContext('2d'), px = document.getElementById('px'), chg = document.getElementById('chg');
+var bk = document.getElementById('bk'), all = document.getElementById('all'), pick = document.getElementById('pick'), log = document.getElementById('log'), cut = document.getElementById('cut');
+function chart(){
+  var w = cv.clientWidth, h = cv.clientHeight, r = Math.min(devicePixelRatio || 1, 2);
+  if (!w) return;
+  if (cv.width !== Math.round(w * r)){ cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+  g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+  var lo = Math.min.apply(null, pts) - 1, hi = Math.max.apply(null, pts) + 1;
+  function X(i){ return i / 139 * (w - 10); } function Y(v){ return h - 8 - (v - lo) / (hi - lo) * (h - 16); }
+  g.strokeStyle = '#2A3350'; g.lineWidth = 1;
+  [.25, .5, .75].forEach(function(f){ g.beginPath(); g.moveTo(0, h * f); g.lineTo(w, h * f); g.stroke(); });
+  g.beginPath(); pts.forEach(function(v, i){ i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v)); });
+  g.strokeStyle = '#9AA2FF'; g.lineWidth = 2; g.lineJoin = 'round'; g.stroke();
+  g.beginPath(); g.arc(X(pts.length - 1), Y(price), 4, 0, 7); g.fillStyle = '#fff'; g.fill();
+  px.textContent = '₹' + price.toFixed(2);
+  var d = price - pts[0]; chg.textContent = (d < 0 ? '−' : '+') + Math.abs(d).toFixed(2) + ' on this chart';
+}
+function draw(){
+  bk.textContent = ''; pick.textContent = '';
+  'ABC'.split('').forEach(function(n, i){
+    var r = el('div', 'bk' + (on[i] ? '' : ' off')); r.append(el('span', '', 'Broker ' + n), el('span', 'num', on[i] ? held[i] + ' shares' : 'Not connected')); bk.append(r);
+    var b = el('button', 'chip', 'Broker ' + n); b.type = 'button'; b.setAttribute('aria-pressed', sel === i);
+    b.onclick = function(){ demo.run(async function(){ sel = i; draw(); pick.children[i].focus(); }); }; pick.append(b);
+  });
+  all.textContent = held.reduce(function(a, b){ return a + b; }, 0) + ' shares';
+  cut.textContent = on[1] ? 'Disconnect broker B' : 'Reconnect broker B';
+}
+function note(t, cls){ no++; var li = el('li'); li.append(el('time', '', no), el('span', cls || '', t)); log.append(li); if (log.children.length > 5) log.firstChild.remove(); }
+function order(side){
+  var n = 'ABC'[sel];
+  if (!on[sel]) return note('Order not sent: broker ' + n + ' is not connected', 't-warn');
+  if (side < 0 && held[sel] < 10) return note('Order not sent: not enough shares with broker ' + n, 't-warn');
+  held[sel] += side * 10; note((side > 0 ? 'Bought' : 'Sold') + ' 10 with broker ' + n + ' at ₹' + price.toFixed(2), 't-good'); draw();
+}
+function flip(){ on[1] = !on[1]; note('Broker B ' + (on[1] ? 'reconnected' : 'disconnected'), on[1] ? '' : 't-bad'); draw(); }
+function reset(){ on = [1, 1, 1]; held = H.slice(); sel = 0; no = 0; log.textContent = ''; draw(); }
+function user(f){ return function(){ demo.run(async function(){ f(); }); }; }
+document.getElementById('buy').onclick = user(function(){ order(1); });
+document.getElementById('sell').onclick = user(function(){ order(-1); });
+cut.onclick = user(flip);
+reset(); chart(); addEventListener('resize', chart);
+var demo = Demo(async function(sleep){
+  reset(); await sleep(1400); order(1); await sleep(1900); sel = 2; draw(); await sleep(700); order(-1); await sleep(1900);
+  flip(); await sleep(1300); sel = 1; draw(); await sleep(700); order(1); await sleep(2100); flip(); await sleep(900); order(1);
+});
+if (!demo.reduce) setInterval(function(){ if (!demo.paused && !document.hidden){ next(); chart(); } }, 160);
+})();
+</script>
+</body>
+</html>

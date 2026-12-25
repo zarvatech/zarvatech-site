@@ -3,23 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Work & What We Can Build — Zarvatech</title>
-<meta name="description" content="Zarvatech projects in offline AI assistants, AWS cloud networking, trading systems and database migration, plus the search, digitization and accounting systems we can build for you.">
+<title>Products We Can Build — Zarvatech</title>
+<meta name="description" content="Seven products Zarvatech can build for you, each with a concept demo you can try: private AI, records search, approvals, payroll, networking, trading and data migration.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0B1020">
 <link rel="canonical" href="https://zarvatech.in/work.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zarvatech">
-<meta property="og:title" content="Our Work & What We Can Build — Zarvatech">
-<meta property="og:description" content="Projects we have worked on, and the systems we can build for you.">
+<meta property="og:title" content="Products We Can Build — Zarvatech">
+<meta property="og:description" content="Seven products Zarvatech can build for you, each with a concept demo you can try: private AI, records search, approvals, payroll, networking, trading and data migration.">
 <meta property="og:url" content="https://zarvatech.in/work.html">
 <meta property="og:image" content="https://zarvatech.in/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Our Work & What We Can Build — Zarvatech">
-<meta name="twitter:description" content="Projects we have worked on, and the systems we can build for you.">
-<meta name="twitter:image" content="https://zarvatech.in/og-image.png">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -27,292 +24,68 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#F5F5F1;--bg-elev:#ffffff;--line:#DCDCD3;--line-bright:#C9C9BF;
-    --ink:#0B1020;--ink-dim:#454C5E;--ink-faint:#626979;
-    --signal:#4353FF;--signal-deep:#2F3BD9;--violet:#2F3BD9;--cyan:#2F3BD9;
-    --accent2:#2F3BD9;--accent2-soft:#E8EAFF;--accent3:#2F3BD9;--accent3-soft:#E8EAFF;
-    --display:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--body:'Geist',system-ui,sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth;background:var(--bg)}
-  body{background:transparent;color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;z-index:0}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
-  @media(max-width:520px){.wrap{padding:0 18px}}
-  ::selection{background:var(--signal);color:#fff}
-
-
-  .nav-bar{position:sticky;top:0;z-index:50;background:rgba(245,245,241,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-  .nav-bar.scrolled{border-bottom-color:var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 32px;max-width:1264px;margin:0 auto}
-  .brand{font-weight:600;font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
-  .brand-logo{width:32px;height:32px;border-radius:50%;display:block;object-fit:cover}
-  .navlinks{display:flex;gap:32px;font-size:14.5px;color:var(--ink-dim)}
-  .navlinks a{transition:color .2s}
-  .navlinks a:hover,.navlinks a.active{color:var(--ink)}
-  .navlinks a.active{font-weight:500}
-  .nav-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;transition:background .25s}
-  .nav-cta:hover{background:var(--signal-deep)}
-  @media(max-width:860px){.navlinks{display:none}}
-
-  /* hero */
-  .work-hero{padding:88px 0 56px}
-  .work-hero .eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent2);letter-spacing:.04em;margin-bottom:22px;display:flex;align-items:center;gap:10px}
-  .work-hero .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent2)}
-  .work-hero h1{font-family:var(--display);font-weight:600;letter-spacing:-.045em;font-size:clamp(36px,5.2vw,62px);line-height:1.03;letter-spacing:-.03em;margin-bottom:22px;max-width:16ch}
-  .work-hero p{font-size:clamp(17px,2vw,20px);color:var(--ink-dim);max-width:60ch;line-height:1.55}
-
-  /* case studies — each card sets its own --a (accent) and --b (gradient end) */
-  .cases{padding:20px 0 100px;display:flex;flex-direction:column;gap:28px}
-  .case{--a:var(--signal);--b:var(--accent2);position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:96px;
-    background:#fff;transition:transform .3s,box-shadow .3s,border-color .3s}
-  .case:hover{transform:translateY(-3px);border-color:var(--ink-faint)}
-  .case.c-teal{--a:var(--accent2);--b:var(--violet)}
-  .case.c-violet{--a:var(--violet);--b:var(--signal)}
-  .case.c-cyan{--a:var(--cyan);--b:var(--accent2)}
-  .case-top{display:none}
-  .case-body{display:grid;grid-template-columns:1fr;gap:28px;padding:34px 36px 38px}
-  @media(min-width:800px){.case-body{grid-template-columns:1.6fr 1fr;gap:44px}}
-  @media(max-width:520px){.case-body{padding:28px 22px 30px}}
-
-  .case-domain{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--a);margin-bottom:12px;display:inline-flex;align-items:center;gap:8px}
-  .case-domain i{width:7px;height:7px;border-radius:2px;background:var(--a);display:block}
-  .case h2{font-family:var(--display);font-weight:600;font-size:clamp(21px,2.6vw,27px);letter-spacing:-.01em;margin-bottom:14px;line-height:1.15}
-  .case .lede{color:var(--ink);font-size:16px;margin-bottom:16px;font-weight:500}
-  .case p{color:var(--ink-dim);font-size:15px;margin-bottom:12px}
-  .case .stack{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-top:18px}
-  .case .writeup{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--a);font-weight:500;border-bottom:1px solid transparent;transition:border-color .2s}
-  .case .writeup:hover{border-color:var(--a)}
-  .case .writeup span{color:var(--ink-faint);font-weight:400}
-  .badge-new{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--a);padding:3px 8px;border-radius:4px;margin-left:4px}
-
-  /* results panel */
-  .results{border-left:1px solid var(--line);padding-left:28px}
-  @media(max-width:799px){.results{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:24px}}
-  .results h3{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);margin-bottom:18px}
-  .result{margin-bottom:18px}
-  .result .rv{font-family:var(--display);font-weight:600;font-size:30px;letter-spacing:-.04em;color:var(--ink);line-height:1}
-  .result .rl{font-size:13px;color:var(--ink-dim);margin-top:5px}
-
-  /* cta */
-  .work-cta{text-align:center;padding:40px 0 120px}
-  .work-cta .box{border-radius:28px;padding:72px 32px;background:#0B1020;color:#ECEEF5}
-  .work-cta h2{font-family:var(--display);font-weight:600;letter-spacing:-.04em;color:#fff;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;margin-bottom:16px}
-  .work-cta p{color:#A3AABD;max-width:46ch;margin:0 auto 30px;font-size:17px}
-  .btn{font-family:var(--body);font-size:15px;padding:14px 24px;border-radius:999px;transition:all .2s;cursor:pointer;border:1px solid transparent;display:inline-block}
-  .btn-primary{background:var(--signal);color:#fff;font-weight:500}
-  .btn-primary:hover{background:#5664FF}
-
-  footer{border-top:1px solid var(--line);padding:36px 0;margin-top:20px}
-  .foot-in{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:12.5px;color:var(--ink-faint)}
-  .foot-in .dot{color:var(--signal-deep)}
-  .foot-india{display:inline-flex;align-items:center;gap:7px}
-  .foot-india .globe-dot{width:5px;height:5px;border-radius:50%;background:var(--accent2)}
-  @media(max-width:680px){.foot-in{flex-direction:column}}
-
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="products/product.css">
 </head>
 <body>
-
-
-<div class="nav-bar" id="nav">
-<nav aria-label="Main">
-  <a class="brand" href="index.html"><img src="logo.png" alt="" class="brand-logo">Zarvatech</a>
-  <div class="navlinks">
-    <a href="index.html#services">Services</a>
-    <a href="work.html" class="active" aria-current="page">Work</a>
-    <a href="index.html#process">Process</a>
-    <a href="index.html#faq">FAQ</a>
-  </div>
-  <a class="nav-cta" href="index.html#contact">Start a project</a>
-</nav>
+<div class="nav-bar" id="navBar">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html"><img src="logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="links">
+      <a href="index.html#services">Services</a>
+      <a href="work.html" class="active" aria-current="page">Products</a>
+      <a href="index.html#process">Process</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+    <a class="btn btn-dark btn-sm" href="index.html#contact">Start a project</a>
+  </nav>
 </div>
-
-<header class="work-hero">
-  <div class="wrap">
-    <div class="eyebrow">WORK AND OFFERS</div>
-    <h1>What we do, and what we can build.</h1>
-    <p>Projects in AI, cloud infrastructure, real-time systems and database migration come first. After them are systems we can build for you from scratch, each clearly marked “What we can build”.</p>
+<main class="wrap">
+  <header class="l-hero">
+    <h1>Seven products we can build for you.</h1>
+    <p>Open any of them to try a concept demo. These are ideas we’re offering, not past projects, and each would be built from scratch around how you work.</p>
+  </header>
+  <div class="plist">
+    <a class="pitem first reveal" id="private-ai-assistant" href="products/private-ai-assistant.html">
+      <div class="thumb"><svg viewBox="0 0 320 180" aria-hidden="true"><rect class="g-f" x="28" y="30" width="112" height="120" rx="8"/><path class="g-l" d="M44 54h78M44 76h64M44 98h78M44 120h52"/><rect class="g-p a-sweep" x="28" y="34" width="112" height="16" rx="3" opacity=".5"/><g class="a-in"><rect class="g-p" x="172" y="56" width="120" height="66" rx="12"/><path d="M188 78h86M188 98h58" stroke="#0B1020" stroke-width="4" stroke-linecap="round"/></g></svg></div>
+      <div><h2>Private AI Assistant</h2><p>Answers from your own documents, with the page it came from. If the answer isn’t there, it says so.</p><span class="go">Try the demo</span></div>
+    </a>
+    <a class="pitem reveal" id="document-search" href="products/records-search.html">
+      <div class="thumb"><svg viewBox="0 0 320 180" aria-hidden="true"><g class="g-f"><rect x="36" y="34" width="54" height="50" rx="5"/><rect x="102" y="34" width="54" height="50" rx="5"/><rect x="168" y="34" width="54" height="50" rx="5"/><rect x="234" y="34" width="54" height="50" rx="5"/><rect x="36" y="96" width="54" height="50" rx="5"/><rect x="102" y="96" width="54" height="50" rx="5"/><rect x="168" y="96" width="54" height="50" rx="5"/><rect x="234" y="96" width="54" height="50" rx="5"/></g><g class="a-lens"><circle class="g-a" cx="66" cy="68" r="26" fill="rgba(154,162,255,.18)"/><path class="g-a" d="M85 87l20 20"/></g></svg></div>
+      <div><h2>Records Search</h2><p>Looks inside scanned pages, forgives spelling mistakes, and opens the right page.</p><span class="go">Try the demo</span></div>
+    </a>
+    <a class="pitem reveal" id="digitization" href="products/digital-approvals.html">
+      <div class="thumb"><svg viewBox="0 0 320 180" aria-hidden="true"><path class="g-l" d="M52 112h216"/><g fill="#0B1020" stroke="#3A4568" stroke-width="3"><circle cx="52" cy="112" r="9"/><circle cx="124" cy="112" r="9"/><circle cx="196" cy="112" r="9"/><circle cx="268" cy="112" r="9"/></g><g class="a-step"><rect class="g-w" x="28" y="52" width="48" height="40" rx="6"/><path d="M38 66h28M38 78h18" stroke="#4353FF" stroke-width="4" stroke-linecap="round"/><circle class="g-p" cx="52" cy="112" r="6"/></g></svg></div>
+      <div><h2>Digital Approvals</h2><p>Requests move from desk to desk on screen, and everyone can see who has them.</p><span class="go">Try the demo</span></div>
+    </a>
+    <a class="pitem reveal" id="accounting-automation" href="products/accounts-payroll.html">
+      <div class="thumb"><svg viewBox="0 0 320 180" aria-hidden="true"><path class="g-l" d="M44 146h232"/><g><rect class="g-p a-bar" x="62" y="66" width="34" height="80" rx="4"/><rect class="g-p a-bar" style="--d:-1s" x="112" y="42" width="34" height="104" rx="4"/><rect class="g-p a-bar" style="--d:-2s" x="162" y="84" width="34" height="62" rx="4"/><rect class="g-g a-bar" style="--d:-3s" x="212" y="54" width="34" height="92" rx="4"/></g></svg></div>
+      <div><h2>Accounts &amp; Payroll</h2><p>Enter it once. The register, the budget and the payslips all use the same numbers.</p><span class="go">Try the demo</span></div>
+    </a>
+    <a class="pitem reveal" id="one-server-many-ips" href="products/fixed-ip-gateway.html">
+      <div class="thumb"><svg viewBox="0 0 320 180" aria-hidden="true"><path class="g-l" d="M52 50h216M52 90h216M52 130h216"/><rect class="g-f" x="132" y="28" width="56" height="124" rx="10"/><g><circle class="g-p a-run" cx="52" cy="50" r="7"/><circle class="g-g a-run" style="--d:-.9s" cx="52" cy="90" r="7"/><circle class="a-run" style="--d:-1.8s" cx="52" cy="130" r="7" fill="#F5B65B"/></g></svg></div>
+      <div><h2>Fixed IP Gateway</h2><p>Each user gets their own fixed address from one shared server, with a safe stop if a route fails.</p><span class="go">Try the demo</span></div>
+    </a>
+    <a class="pitem reveal" id="trading-platform" href="products/multi-broker-desk.html">
+      <div class="thumb"><svg viewBox="0 0 320 180" aria-hidden="true"><path class="g-l" d="M36 50h248M36 90h248M36 130h248"/><path class="g-a a-draw" d="M36 118l32-22 28 16 34-44 30 20 34-34 28 24 30-36 32 14"/></svg></div>
+      <div><h2>Multi-Broker Desk</h2><p>Prices, holdings and orders from several brokers on one screen.</p><span class="go">Try the demo</span></div>
+    </a>
+    <a class="pitem reveal" id="legacy-migration" href="products/safe-database-move.html">
+      <div class="thumb"><svg viewBox="0 0 320 180" aria-hidden="true"><rect class="g-f" x="36" y="30" width="92" height="120" rx="10"/><rect class="g-f" x="194" y="30" width="92" height="120" rx="10"/><g><rect class="g-p a-move" x="48" y="46" width="58" height="18" rx="4"/><rect class="g-p a-move" style="--d:.35s" x="48" y="80" width="58" height="18" rx="4"/><rect class="g-g a-move" style="--d:.7s" x="48" y="114" width="58" height="18" rx="4"/></g></svg></div>
+      <div><h2>Safe Database Move</h2><p>Move old records with a rehearsal, a check on every record, and a way back.</p><span class="go">Try the demo</span></div>
+    </a>
   </div>
-</header>
-
-<main class="wrap cases">
-
-  <!-- STORY: offline RAG assistant (Sidhant) -->
-  <article class="case c-teal reveal" id="private-ai-assistant">
-    <div class="case-top"></div>
-    <div class="case-body">
-      <div>
-        <span class="case-domain"><i></i>AI · RAG · On-premise <span class="badge-new">New</span></span>
-        <h2>A private AI assistant that runs with no GPU and no internet</h2>
-        <p class="lede">We gave a government agriculture portal an AI assistant that answers farmers' questions from official scheme documents. It runs entirely on the portal's own locked-down server.</p>
-        <p>Farmers needed clear answers about government schemes: who qualifies, what share they pay, which documents to submit. Those answers were buried in long PDFs full of tables and abbreviations. The usual AI toolkit wasn't an option, because the server had no GPU, no Python, no Docker and no internet access after setup.</p>
-        <p>We built the whole assistant in Node.js. A compact open-source language model runs locally on the CPU. Search combines meaning-based matching with exact keyword matching, so scheme acronyms aren't missed. A reranking step then picks the most relevant passages, and strict prompting keeps the model answering only from the documents. All of it fits inside the existing app, starts automatically on reboot, and uses a fraction of the server's memory.</p>
-        <p class="stack">Node.js · llama.cpp · Qwen2.5-3B · Qdrant · BGE embeddings &amp; reranker · MiniSearch (BM25) · Angular</p>
-        <a class="writeup" href="https://medium.com/@sidhanttiwari4444/building-a-production-rag-chatbot-in-node-js-no-python-no-gpu-no-internet-265c22cc35b3" target="_blank" rel="noopener">Read the engineering write-up ↗ <span>by Sidhant Tiwari</span></a>
-      </div>
-      <div class="results">
-        <h3>What it delivered</h3>
-        <div class="result"><div class="rv">100% offline</div><div class="rl">No data leaves the server, and no paid AI APIs</div></div>
-        <div class="result"><div class="rv">0 GPUs</div><div class="rl">Runs on an ordinary 8-core CPU server</div></div>
-        <div class="result"><div class="rv">~4.3 GB</div><div class="rl">Total RAM for the whole AI stack, out of 16 GB</div></div>
-      </div>
-    </div>
-  </article>
-
-  <!-- STORY: one EC2, many outbound IPs -->
-  <article class="case c-violet reveal" id="one-server-many-ips">
-    <div class="case-top"></div>
-    <div class="case-body">
-      <div>
-        <span class="case-domain"><i></i>Cloud · AWS · Linux Networking <span class="badge-new">New</span></span>
-        <h2>30 users, one server, 30 separate network identities</h2>
-        <p class="lede">We made a single AWS server send each user's traffic from that user's own pre-registered IP address. That replaced what would otherwise have been a fleet of 30 servers.</p>
-        <p>The platform connected to an external service that checks the source IP of every request against an address registered for each client. A mismatch means rejection. Giving every user their own server would have multiplied cost and maintenance. The obvious shortcut of binding each request to an IP in code looks right but silently fails on a server with several network interfaces.</p>
-        <p>We set up one instance with multiple network interfaces and a mix of IPv4 and IPv6 addresses to keep costs down. Each address got its own routing rules, so its traffic leaves through the right interface. We then tracked down three failures that only appear in production: silently rejected routes, a periodic network announcement that scrambled IPv6 traffic every half hour, and an overnight system update that dropped addresses. Finally we added a self-healing check that restores the setup within minutes if anything drifts, plus a test that proves every user's traffic leaves from the right address.</p>
-        <p class="stack">AWS EC2 · ENIs · IPv4/IPv6 · Linux policy routing · netplan · systemd · Node.js</p>
-      </div>
-      <div class="results">
-        <h3>What it delivered</h3>
-        <div class="result"><div class="rv">30 → 1</div><div class="rl">One server instead of one per user</div></div>
-        <div class="result"><div class="rv">0 leaks</div><div class="rl">All 41 addresses verified to exit from the correct IP</div></div>
-        <div class="result"><div class="rv">5-min</div><div class="rl">Self-healing checks that restore routing automatically</div></div>
-      </div>
-    </div>
-  </article>
-
-  <!-- CASE: trading platform -->
-  <article class="case reveal" id="trading-platform">
-    <div class="case-top"></div>
-    <div class="case-body">
-      <div>
-        <span class="case-domain"><i></i>Custom Software · Real-time Systems</span>
-        <h2>A trading platform that connects many brokers through one screen</h2>
-        <p class="lede">We built an algorithmic trading system that watches live market data and acts on it in milliseconds — across multiple brokers at once.</p>
-        <p>Traders usually juggle separate apps for each broker, each with its own quirks and delays. We designed a single platform that plugs into all of them behind one clean interface, streams live market data without lag, and stays up even under heavy market load. The hard part wasn't the screens — it was the plumbing underneath: keeping data flowing fast and reliably when every millisecond counts.</p>
-        <p class="stack">Node.js · Angular · Redis · WebSockets · real-time data streaming</p>
-      </div>
-      <div class="results">
-        <h3>What it delivered</h3>
-        <div class="result"><div class="rv">Multi-broker</div><div class="rl">One interface for several brokers at once</div></div>
-        <div class="result"><div class="rv">Low-latency</div><div class="rl">Live market data with minimal delay</div></div>
-        <div class="result"><div class="rv">Always-on</div><div class="rl">Built to stay up under market load</div></div>
-      </div>
-    </div>
-  </article>
-
-  <!-- CASE: legacy migration -->
-  <article class="case c-cyan reveal" id="legacy-migration">
-    <div class="case-top"></div>
-    <div class="case-body">
-      <div>
-        <span class="case-domain"><i></i>Legacy Modernization</span>
-        <h2>Moving an old database to a modern stack — without losing anything</h2>
-        <p class="lede">We migrated a large system from an old-style database to a modern one, cutting the rebuild time by two-thirds and keeping every record intact.</p>
-        <p>Aging systems get slow, costly, and risky to change, but the data inside them is too valuable to lose. We re-architected the backend, redesigned the data model, and scripted a careful migration from a traditional relational database to a modern NoSQL setup — then layered in caching and smarter loading so the new system felt fast for everyday users. Nothing was lost in the move, and the rebuild took a fraction of the expected time.</p>
-        <p class="stack">Node.js · Python · PostgreSQL → MongoDB · Redis · caching</p>
-      </div>
-      <div class="results">
-        <h3>What it delivered</h3>
-        <div class="result"><div class="rv">−66%</div><div class="rl">Reduction in rebuild time</div></div>
-        <div class="result"><div class="rv">Zero loss</div><div class="rl">Every record migrated safely</div></div>
-        <div class="result"><div class="rv">Faster</div><div class="rl">Snappier for everyday use</div></div>
-      </div>
-    </div>
-  </article>
-
-  <!-- OFFER: document search. A proposed new build, not past work -->
-  <article class="case c-teal reveal" id="document-search">
-    <div class="case-top"></div>
-    <div class="case-body">
-      <div>
-        <span class="case-domain"><i></i>What we can build · Document search</span>
-        <h2>Search that reads inside your scanned and digital records</h2>
-        <p class="lede">This one is an offer, not a past project: a document search system built from scratch around your records.</p>
-        <p>If your team can only look up files by name, finding one page can take far too long. We can build a search box that looks inside the documents themselves and takes people to the matching page. It can run on your own servers, so records stay under your control.</p>
-        <p>We suggest starting with a small paid pilot on a sample of your records. We agree on what success looks like first, and you decide on a full rollout after seeing the results.</p>
-      </div>
-      <div class="results">
-        <h3>What it can include</h3>
-        <div class="result"><div class="rv">Page-level</div><div class="rl">Results that open at the matching page</div></div>
-        <div class="result"><div class="rv">Forgiving</div><div class="rl">Tolerates spelling and scanning errors</div></div>
-        <div class="result"><div class="rv">Controlled</div><div class="rl">Filters by date and department, with user logins</div></div>
-      </div>
-    </div>
-  </article>
-
-  <!-- OFFER: a proposed new build, not past work -->
-  <article class="case c-violet reveal" id="digitization">
-    <div class="case-top"></div>
-    <div class="case-body">
-      <div>
-        <span class="case-domain"><i></i>What we can build · Digitization</span>
-        <h2>Paper forms and approvals, moved online</h2>
-        <p class="lede">This one is an offer, not a past project: a digital version of a process your team now runs on paper.</p>
-        <p>Paper forms, physical approvals and manual registers are slow to move and hard to trace. We can map how the work flows today, then build online forms, approval steps and records that follow it.</p>
-        <p>We suggest starting with one process. Once your team is comfortable with it, we can move on to the next.</p>
-      </div>
-      <div class="results">
-        <h3>What it can include</h3>
-        <div class="result"><div class="rv">Online</div><div class="rl">Forms and submissions without the paper</div></div>
-        <div class="result"><div class="rv">Traceable</div><div class="rl">A record of who did what, and when</div></div>
-        <div class="result"><div class="rv">Connected</div><div class="rl">Approvals and records in one place</div></div>
-      </div>
-    </div>
-  </article>
-
-  <!-- OFFER: a proposed new build, not past work -->
-  <article class="case reveal" id="accounting-automation">
-    <div class="case-top"></div>
-    <div class="case-body">
-      <div>
-        <span class="case-domain"><i></i>What we can build · Accounting and payroll</span>
-        <h2>Accounting and payroll with less retyping</h2>
-        <p class="lede">This one is an offer, not a past project: an accounting and payroll system built around how your finance team works.</p>
-        <p>Finance teams lose time filling registers, calculating payroll and typing the same documents again. We can build one system that keeps those records together and prepares the routine documents from them.</p>
-        <p>We would begin with the task that takes your team the most time, and check the results against your existing records before you switch over.</p>
-      </div>
-      <div class="results">
-        <h3>What it can include</h3>
-        <div class="result"><div class="rv">Together</div><div class="rl">Expenses, loans and payroll in one place</div></div>
-        <div class="result"><div class="rv">Visible</div><div class="rl">Dashboards for spending and budgets</div></div>
-        <div class="result"><div class="rv">Automatic</div><div class="rl">Routine documents created in bulk</div></div>
-      </div>
-    </div>
-  </article>
-
+  <section class="p-cta reveal" style="margin-top:0">
+    <div><h2 class="h2">Need something different?</h2><p>Tell us what is slowing your team down. We’ll reply with how we would approach it.</p></div>
+    <a class="btn btn-accent" href="mailto:info@zarvatech.in?subject=Project%20enquiry">Email info@zarvatech.in</a>
+  </section>
 </main>
-
-<section class="work-cta">
-  <div class="wrap">
-    <div class="box reveal">
-      <h2>Your project could be the next one here.</h2>
-      <p>Freelance or contract, in India or abroad: if you have a problem that needs real engineering, let's talk.</p>
-      <a href="mailto:info@zarvatech.in" class="btn btn-primary">info@zarvatech.in</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-in">
-      <span>Zarvatech <span class="dot">●</span> Software · AI · Automation</span>
-      <span class="foot-india"><span class="globe-dot"></span>India · Worldwide</span>
-      <span>+91 70084 32240</span>
-    </div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><img src="logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="foot-links"><a href="work.html">Products</a><a href="mailto:info@zarvatech.in">info@zarvatech.in</a><a href="https://wa.me/917008432240" target="_blank" rel="noopener">WhatsApp +91 70084 32240</a></div>
+    <span>© 2026 Zarvatech</span>
   </div>
 </footer>
-
-<script>
-  const nav=document.getElementById('nav');
-  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script>
+<script src="products/product.js"></script>
 </body>
 </html>

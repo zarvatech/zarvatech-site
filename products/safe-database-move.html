@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safe Database Move — Zarvatech</title>
+<meta name="description" content="Move old records to a newer database with a rehearsal, a check on every record, and a way back.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B1020">
+<link rel="canonical" href="https://zarvatech.in/products/safe-database-move.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zarvatech">
+<meta property="og:title" content="Safe Database Move — Zarvatech">
+<meta property="og:description" content="Move old records to a newer database with a rehearsal, a check on every record, and a way back.">
+<meta property="og:url" content="https://zarvatech.in/products/safe-database-move.html">
+<meta property="og:image" content="https://zarvatech.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../products/product.css">
+<style>
+.dbs{display:grid;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);gap:0;align-items:stretch}
+.db{background:var(--night-2);border-radius:16px;padding:18px;border:1px solid transparent;transition:border-color .5s}
+.db.live{border-color:var(--good)}
+.db-h{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:15px}
+.db-h span{font-size:14px;color:var(--on-night-2)}
+.db.live .db-h span{color:var(--good)}
+.rec{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;height:44px;padding:0 12px;border-radius:8px;background:var(--night-3);margin-bottom:8px;font-size:15px;transition:background .4s,opacity .4s,transform .5s var(--ease)}
+.rec .num{color:var(--on-night-2)}
+.rec em{font-style:normal;font-size:14px;color:var(--on-night-2)}
+#new .rec{opacity:0;transform:translateX(-70px)}
+#new .rec.in{opacity:1;transform:none}
+.rec.send{background:var(--accent)}.rec.send *{color:#fff}
+.rec.ok em{color:var(--good)}
+.rec.bad{background:#4A2A33}.rec.bad em{color:var(--bad)}
+.pipe{position:relative;display:grid;place-items:center}
+.pipe::before{content:"";width:100%;height:2px;background:var(--night-line)}
+.pipe i{position:absolute;left:0;top:calc(50% - 5px);width:100%;height:10px;opacity:0}
+.pipe i::before{content:"";position:absolute;left:-5px;width:10px;height:10px;border-radius:50%;background:var(--accent-night)}
+.pipe.run i{opacity:1;animation:fly .55s linear infinite}
+@keyframes fly{from{transform:translateX(0)}to{transform:translateX(100%)}}
+.stg{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:640px){
+  .dbs{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)}
+  .db{padding:10px}.db-h{flex-direction:column;gap:2px;min-height:44px}
+  .rec{grid-template-columns:minmax(0,1fr);height:58px;gap:0;align-content:center;padding:0 9px;font-size:14px}.rec .num{display:none}
+}
+</style>
+</head>
+<body>
+<div class="nav-bar" id="navBar">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="links">
+      <a href="../index.html#services">Services</a>
+      <a href="../work.html" class="active">Products</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#faq">FAQ</a>
+    </div>
+    <a class="btn btn-dark btn-sm" href="../index.html#contact">Start a project</a>
+  </nav>
+</div>
+<main class="wrap">
+  <header class="p-hero">
+    <a class="back" href="../work.html">← All products</a>
+    <h1>Safe Database Move</h1>
+    <div><p class="say">Move old records to a newer database with a rehearsal, a check on every record, and a way back.</p><div class="acts"><a class="btn btn-dark" href="#demo">Try the demo</a><a class="btn btn-line" href="mailto:info@zarvatech.in?subject=Safe%20Database%20Move%20pilot">Ask about a pilot</a></div></div>
+  </header>
+
+  <section class="stage" id="demo" aria-label="Safe Database Move concept demo">
+    <div class="stage-bar"><span><b>Concept demo.</b> Everything here is made-up data.</span><div class="ctl"><button class="chip" type="button" data-pause>Pause</button><button class="chip" type="button" data-replay>Replay</button></div></div>
+    <div class="stage-in">
+<div class="dbs"><div class="db live" id="oldb"><div class="db-h"><b>Old database</b><span></span></div><div id="old"></div></div>
+<div class="pipe" id="pipe"><i></i></div>
+<div class="db" id="newb"><div class="db-h"><b>New database</b><span></span></div><div id="new"></div></div></div>
+<div class="stg"><p class="status" id="st" aria-live="polite" style="flex:1 1 280px;font-size:16px"></p><div class="row-chips"><button class="chip go" type="button" id="go">Start the trial copy</button><button class="chip" type="button" id="rb">Roll back</button></div></div>
+    </div>
+    <p class="demo-note">This simulation runs in your browser to show the idea. It isn’t a finished product, and we would build yours from scratch.</p>
+  </section>
+
+  <section class="p-sec">
+    <h2 class="h2 reveal">How it would work</h2>
+    <ol class="how">
+      <li class="reveal"><h3>Rehearse on a copy</h3><p>Your team keeps working on the old database while we practise the move.</p></li>
+      <li class="reveal"><h3>Compare the records</h3><p>Old and new are checked against each other. Anything odd stops the switch until it is explained.</p></li>
+      <li class="reveal"><h3>Switch, with a way back</h3><p>The old database is kept, so you can go back if something is wrong.</p></li>
+    </ol>
+  </section>
+
+  <section class="p-sec two">
+    <div class="reveal"><h2 class="h2">What it can include</h2><ul><li>A map of old fields to new ones</li><li>A list of records that need correcting</li><li>A timed plan for switching day</li><li>A tested way to roll back</li></ul></div>
+    <div class="reveal"><h2 class="h2">What we’d settle first</h2><p style="margin-top:22px">Old data often has surprises. We would review a copy before quoting, and agree how long to keep the old database and what happens to records changed after the switch.</p></div>
+  </section>
+
+  <section class="p-cta reveal">
+    <div><h2 class="h2">Start with a small pilot</h2><p>Tell us about your situation. We’ll reply with what a first version could cover, and put the scope, timeline and cost in writing before any work starts.</p></div>
+    <a class="btn btn-accent" href="mailto:info@zarvatech.in?subject=Safe%20Database%20Move%20pilot">Email info@zarvatech.in</a>
+  </section>
+  <nav class="p-next" aria-label="More products"><a href="multi-broker-desk.html">← Multi-Broker Desk</a><a href="private-ai-assistant.html">Private AI Assistant →</a></nav>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="foot-links"><a href="../work.html">Products</a><a href="mailto:info@zarvatech.in">info@zarvatech.in</a><a href="https://wa.me/917008432240" target="_blank" rel="noopener">WhatsApp +91 70084 32240</a></div>
+    <span>© 2026 Zarvatech</span>
+  </div>
+</footer>
+<script src="../products/product.js"></script>
+<script>
+(function(){
+var V = [['101','Asha','12/03/2015','2015-03-12'], ['102','Ravi','08/11/2016','2016-11-08'], ['103','Leela','31/02/2017','No such date'], ['104','Imran','25/07/2018','2018-07-25'], ['105','Joya','19/01/2020','2020-01-19']];
+var o = document.getElementById('old'), w = document.getElementById('new'), pipe = document.getElementById('pipe'), st = document.getElementById('st');
+var ob = document.getElementById('oldb'), nb = document.getElementById('newb'), go = document.getElementById('go'), rb = document.getElementById('rb');
+var stage;
+function rec(v, d){ var r = el('div', 'rec'); r.append(el('span', 'num', v[0]), el('span', '', v[1]), el('em', '', d)); return r; }
+function live(n){ ob.classList.toggle('live', !n); nb.classList.toggle('live', n); ob.querySelector('.db-h span').textContent = n ? 'Kept as a backup' : 'In use'; nb.querySelector('.db-h span').textContent = n ? 'In use' : 'Trial copy'; rb.disabled = !n; }
+function set(s, t, b, cls){ stage = s; st.textContent = t; st.className = 'status ' + (cls || ''); go.textContent = b; go.disabled = !b; if (!b) go.textContent = 'Working…'; }
+function reset(){ o.textContent = w.textContent = ''; V.forEach(function(v){ o.append(rec(v, v[2])); w.append(rec(v, v[3])); }); pipe.classList.remove('run'); live(false); set(0, 'People keep using the old database while we rehearse on a copy.', 'Start the trial copy'); }
+async function copy(sleep){
+  reset(); set(1, 'Copying records and converting the dates…', ''); pipe.classList.add('run');
+  for (var i = 0; i < V.length; i++){ o.children[i].classList.add('send'); await sleep(420); w.children[i].classList.add('in'); await sleep(240); o.children[i].classList.remove('send'); }
+  pipe.classList.remove('run'); set(1, 'Comparing every record with the original…', '');
+  for (i = 0; i < V.length; i++){ await sleep(300); w.children[i].classList.add(i === 2 ? 'bad' : 'ok'); }
+  await sleep(300); set(2, 'One date can’t be right: 31 February. The switch waits until someone corrects it.', 'Correct the date', 't-warn');
+}
+async function fix(sleep){
+  set(2, 'Checking the paper file: the date should be 21 February.', ''); await sleep(1100);
+  w.children[2].querySelector('em').textContent = '2017-02-21'; w.children[2].classList.remove('bad'); w.children[2].classList.add('ok');
+  await sleep(500); set(3, 'All five records are checked, and the correction is noted. Ready to switch.', 'Switch over', 't-good');
+}
+function sw(){ live(true); set(4, 'The new database is in use. The old one is kept, so you can still go back.', 'Start again', 't-good'); }
+go.onclick = function(){ demo.run(stage === 0 ? copy : stage === 2 ? fix : stage === 3 ? async function(){ sw(); } : stage === 4 ? async function(){ reset(); } : copy); };
+rb.onclick = function(){ demo.run(async function(){ live(false); set(3, 'Back on the old database. The checked copy is still ready.', 'Switch over'); }); };
+reset();
+var demo = Demo(async function(sleep){ reset(); await sleep(1300); await copy(sleep); await sleep(2600); await fix(sleep); await sleep(2000); sw(); });
+})();
+</script>
+</body>
+</html>

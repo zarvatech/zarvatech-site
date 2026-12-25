@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private AI Assistant — Zarvatech</title>
+<meta name="description" content="Ask a question in plain words. It answers from your own documents, shows the page it used, and says so when it doesn’t know.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B1020">
+<link rel="canonical" href="https://zarvatech.in/products/private-ai-assistant.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zarvatech">
+<meta property="og:title" content="Private AI Assistant — Zarvatech">
+<meta property="og:description" content="Ask a question in plain words. It answers from your own documents, shows the page it used, and says so when it doesn’t know.">
+<meta property="og:url" content="https://zarvatech.in/products/private-ai-assistant.html">
+<meta property="og:image" content="https://zarvatech.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../products/product.css">
+<style>
+.server{border:1px dashed #4A5476;border-radius:18px;padding:18px}
+.server-l{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:16px;color:var(--on-night-2)}
+.docs{display:grid;gap:12px}
+.doc{position:relative;background:#F5F5F1;color:#454C5E;border-radius:10px;padding:14px 16px;font-size:14.5px;overflow:hidden;transition:opacity .4s}
+.doc b{display:block;color:#0B1020;font-weight:600;margin-bottom:4px}
+.doc span{transition:background .4s,color .4s;border-radius:3px}
+.doc span.hit{background:#D5D9FF;color:#0B1020}
+.doc.dim{opacity:.45}
+.doc.scan::after{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:linear-gradient(transparent,rgba(67,83,255,.28));border-bottom:2px solid var(--accent);animation:scan .8s linear}
+@keyframes scan{from{transform:translateY(-36px)}to{transform:translateY(130px)}}
+.chat{display:flex;flex-direction:column;gap:14px;min-height:212px;margin:18px 0}
+.q{align-self:flex-end;background:var(--accent);color:#fff;border-radius:14px 14px 4px 14px;padding:10px 14px;max-width:88%}
+.a{background:var(--night-3);border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:94%;align-self:flex-start}
+.src{display:inline-block;margin-top:10px;font-size:14px;color:var(--accent-night)}
+</style>
+</head>
+<body>
+<div class="nav-bar" id="navBar">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="links">
+      <a href="../index.html#services">Services</a>
+      <a href="../work.html" class="active">Products</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#faq">FAQ</a>
+    </div>
+    <a class="btn btn-dark btn-sm" href="../index.html#contact">Start a project</a>
+  </nav>
+</div>
+<main class="wrap">
+  <header class="p-hero">
+    <a class="back" href="../work.html">← All products</a>
+    <h1>Private AI Assistant</h1>
+    <div><p class="say">Ask a question in plain words. It answers from your own documents, shows the page it used, and says so when it doesn’t know.</p><div class="acts"><a class="btn btn-dark" href="#demo">Try the demo</a><a class="btn btn-line" href="mailto:info@zarvatech.in?subject=Private%20AI%20Assistant%20pilot">Ask about a pilot</a></div></div>
+  </header>
+
+  <section class="stage" id="demo" aria-label="Private AI Assistant concept demo">
+    <div class="stage-bar"><span><b>Concept demo.</b> Everything here is made-up data.</span><div class="ctl"><button class="chip" type="button" data-pause>Pause</button><button class="chip" type="button" data-replay>Replay</button></div></div>
+    <div class="stage-in">
+<div class="server">
+  <div class="server-l"><span>Everything inside this line runs on your own server</span><span>Outside AI service: not connected</span></div>
+  <div class="cols">
+    <div class="docs" id="docs">
+      <div class="doc"><b>Leave policy, page 4</b><span>New staff get 12 days of paid leave in their first year.</span> <span>Unused days expire on 31 March.</span></div>
+      <div class="doc"><b>Travel rules, page 2</b><span>A line manager can approve travel up to ₹10,000.</span> <span>Above that, the department head must approve it.</span></div>
+      <div class="doc"><b>IT handbook, page 7</b><span>Report a lost laptop on the same day.</span> <span>The IT desk will then lock the device.</span></div>
+    </div>
+    <div class="panel">
+      <h2>Pick a question</h2>
+      <div class="row-chips" id="qs"></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+    </div>
+    <p class="demo-note">This simulation runs in your browser to show the idea. It isn’t a finished product, and we would build yours from scratch.</p>
+  </section>
+
+  <section class="p-sec">
+    <h2 class="h2 reveal">How it would work</h2>
+    <ol class="how">
+      <li class="reveal"><h3>You choose the documents</h3><p>Policies, manuals, circulars or contracts. Nothing outside that set is used as a source.</p></li>
+      <li class="reveal"><h3>It finds the right passage</h3><p>The question is matched by meaning and by exact words, so short forms and codes aren’t missed.</p></li>
+      <li class="reveal"><h3>It answers and cites</h3><p>The reply is short, and the source sits under it so anyone can check.</p></li>
+    </ol>
+  </section>
+
+  <section class="p-sec two">
+    <div class="reveal"><h2 class="h2">What it can include</h2><ul><li>Runs on a server you control</li><li>A source under each answer</li><li>Different document sets for different teams</li><li>A record of questions it couldn’t answer</li></ul></div>
+    <div class="reveal"><h2 class="h2">What we’d settle first</h2><p style="margin-top:22px">AI can still get things wrong, so we would test it on your real questions before anyone relies on it. We would also check your hardware first, because it decides which models run well.</p></div>
+  </section>
+
+  <section class="p-cta reveal">
+    <div><h2 class="h2">Start with a small pilot</h2><p>Tell us about your situation. We’ll reply with what a first version could cover, and put the scope, timeline and cost in writing before any work starts.</p></div>
+    <a class="btn btn-accent" href="mailto:info@zarvatech.in?subject=Private%20AI%20Assistant%20pilot">Email info@zarvatech.in</a>
+  </section>
+  <nav class="p-next" aria-label="More products"><a href="safe-database-move.html">← Safe Database Move</a><a href="records-search.html">Records Search →</a></nav>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="foot-links"><a href="../work.html">Products</a><a href="mailto:info@zarvatech.in">info@zarvatech.in</a><a href="https://wa.me/917008432240" target="_blank" rel="noopener">WhatsApp +91 70084 32240</a></div>
+    <span>© 2026 Zarvatech</span>
+  </div>
+</footer>
+<script src="../products/product.js"></script>
+<script>
+(function(){
+var QA = [
+  {q:'How much leave do new staff get?', doc:0, hit:[0], a:'New staff get 12 days of paid leave in their first year.', src:'Leave policy, page 4'},
+  {q:'Who approves a ₹15,000 trip?', doc:1, hit:[1], a:'The department head. A line manager can only approve travel up to ₹10,000.', src:'Travel rules, page 2'},
+  {q:'What is the dress code?', doc:-1, hit:[], a:'I can’t find that in these documents, so I won’t guess. Try asking your HR team.', src:''}
+];
+var docs = [].slice.call(document.querySelectorAll('.doc')), chat = document.getElementById('chat'), qs = document.getElementById('qs');
+async function ask(i, sleep){
+  var c = QA[i];
+  [].forEach.call(qs.children, function(b, k){ b.setAttribute('aria-pressed', k === i); });
+  docs.forEach(function(d){ d.className = 'doc'; d.querySelectorAll('span').forEach(function(s){ s.className = ''; }); });
+  chat.textContent = '';
+  chat.append(el('div', 'q', c.q));
+  await sleep(500);
+  for (var k = 0; k < docs.length; k++){ docs[k].classList.add('scan'); await sleep(800); docs[k].classList.remove('scan'); }
+  docs.forEach(function(d, k){ d.classList.toggle('dim', k !== c.doc); });
+  c.hit.forEach(function(h){ docs[c.doc].querySelectorAll('span')[h].classList.add('hit'); });
+  await sleep(450);
+  var a = el('div', 'a'), t = el('span'); a.append(t); chat.append(a);
+  await demo.type(sleep, t, c.a, 22);
+  if (c.src){ a.append(el('br'), el('span', 'src', 'Source: ' + c.src)); }
+}
+QA.forEach(function(c, i){
+  var b = el('button', 'chip', c.q); b.type = 'button';
+  b.onclick = function(){ demo.run(function(s){ return ask(i, s); }); };
+  qs.append(b);
+});
+var demo = Demo(async function(sleep){
+  for (var i = 0; i < QA.length; i++){ await ask(i, sleep); await sleep(2600); }
+});
+})();
+</script>
+</body>
+</html>

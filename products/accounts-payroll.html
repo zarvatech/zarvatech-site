@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accounts &amp; Payroll — Zarvatech</title>
+<meta name="description" content="Enter an expense once. The register, the budget and the month’s payslips all work from the same numbers.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B1020">
+<link rel="canonical" href="https://zarvatech.in/products/accounts-payroll.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zarvatech">
+<meta property="og:title" content="Accounts &amp; Payroll — Zarvatech">
+<meta property="og:description" content="Enter an expense once. The register, the budget and the month’s payslips all work from the same numbers.">
+<meta property="og:url" content="https://zarvatech.in/products/accounts-payroll.html">
+<meta property="og:image" content="https://zarvatech.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../products/product.css">
+<style>
+.tb{width:100%;border-collapse:collapse;font-size:15px}
+.tb td{padding:10px 0;border-bottom:1px solid var(--night-line)}
+.tb td:last-child{text-align:right;font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums}
+.tb tr{animation:pop .45s var(--ease)}
+.led{min-height:236px}
+.bar{margin-bottom:18px}
+.bar div{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:7px}
+.bar div span:last-child{font-family:var(--mono);font-size:13.5px;color:var(--on-night-2)}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--night-3);overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:100%;border-radius:6px;background:var(--accent-night);transform:translateX(calc(var(--v)*1% - 100%));transition:transform .8s var(--ease)}
+.bar.near i::after{background:var(--warn)}
+.slips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;min-height:196px;margin-top:4px}
+.ps{background:#F5F5F1;color:#0B1020;border-radius:10px;padding:16px;font-size:14.5px;animation:out .6s var(--ease) backwards;animation-delay:var(--d,0s)}
+@keyframes out{from{opacity:0;transform:translateY(-26px)}}
+.ps b{display:block;font-weight:600;font-size:16px;margin-bottom:8px}
+.ps div{display:flex;justify-content:space-between;color:#454C5E;padding:3px 0}
+.ps div:last-child{border-top:1px solid #DCDCD3;margin-top:6px;padding-top:8px;color:#0B1020;font-weight:600}
+@media(max-width:640px){.slips{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="nav-bar" id="navBar">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="links">
+      <a href="../index.html#services">Services</a>
+      <a href="../work.html" class="active">Products</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#faq">FAQ</a>
+    </div>
+    <a class="btn btn-dark btn-sm" href="../index.html#contact">Start a project</a>
+  </nav>
+</div>
+<main class="wrap">
+  <header class="p-hero">
+    <a class="back" href="../work.html">← All products</a>
+    <h1>Accounts &amp; Payroll</h1>
+    <div><p class="say">Enter an expense once. The register, the budget and the month’s payslips all work from the same numbers.</p><div class="acts"><a class="btn btn-dark" href="#demo">Try the demo</a><a class="btn btn-line" href="mailto:info@zarvatech.in?subject=Accounts%20%26%20Payroll%20pilot">Ask about a pilot</a></div></div>
+  </header>
+
+  <section class="stage" id="demo" aria-label="Accounts &amp; Payroll concept demo">
+    <div class="stage-bar"><span><b>Concept demo.</b> Everything here is made-up data.</span><div class="ctl"><button class="chip" type="button" data-pause>Pause</button><button class="chip" type="button" data-replay>Replay</button></div></div>
+    <div class="stage-in">
+<div class="row-chips" style="margin-bottom:18px"><button class="chip go" type="button" id="add">Add an expense</button><button class="chip" type="button" id="pay">Run payroll</button></div>
+<div class="cols" style="margin-bottom:24px">
+  <div class="panel"><h2>Expense register</h2><div class="led"><table class="tb"><tbody id="led"></tbody></table></div></div>
+  <div class="panel"><h2>Spent against budget, this month</h2><div id="bars"></div><p class="status" id="tot" aria-live="polite"></p></div>
+</div>
+<div class="panel"><h2>Payslips</h2><div class="slips" id="slips"></div></div>
+    </div>
+    <p class="demo-note">This simulation runs in your browser to show the idea. It isn’t a finished product, and we would build yours from scratch.</p>
+  </section>
+
+  <section class="p-sec">
+    <h2 class="h2 reveal">How it would work</h2>
+    <ol class="how">
+      <li class="reveal"><h3>Expenses go in once</h3><p>Each entry has a type, so it lands in the right budget without being typed again.</p></li>
+      <li class="reveal"><h3>Budgets update</h3><p>The page shows what is spent and what is close to its limit while there is time to act.</p></li>
+      <li class="reveal"><h3>Payslips come out</h3><p>Pay, allowances and loan repayments are worked out together and made into documents.</p></li>
+    </ol>
+  </section>
+
+  <section class="p-sec two">
+    <div class="reveal"><h2 class="h2">What it can include</h2><ul><li>Expense, budget and loan registers</li><li>Payslips and letters created in bulk</li><li>Access set by role</li><li>Exports for your accountant</li></ul></div>
+    <div class="reveal"><h2 class="h2">What we’d settle first</h2><p style="margin-top:22px">Your accountant should confirm the tax and payroll rules. We would run a past month through the system and compare it with your existing records before you switch.</p></div>
+  </section>
+
+  <section class="p-cta reveal">
+    <div><h2 class="h2">Start with a small pilot</h2><p>Tell us about your situation. We’ll reply with what a first version could cover, and put the scope, timeline and cost in writing before any work starts.</p></div>
+    <a class="btn btn-accent" href="mailto:info@zarvatech.in?subject=Accounts%20%26%20Payroll%20pilot">Email info@zarvatech.in</a>
+  </section>
+  <nav class="p-next" aria-label="More products"><a href="digital-approvals.html">← Digital Approvals</a><a href="fixed-ip-gateway.html">Fixed IP Gateway →</a></nav>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="foot-links"><a href="../work.html">Products</a><a href="mailto:info@zarvatech.in">info@zarvatech.in</a><a href="https://wa.me/917008432240" target="_blank" rel="noopener">WhatsApp +91 70084 32240</a></div>
+    <span>© 2026 Zarvatech</span>
+  </div>
+</footer>
+<script src="../products/product.js"></script>
+<script>
+(function(){
+var B = [['Travel', 20000], ['Supplies', 15000], ['Repairs', 25000]];
+var E = [['Taxi to the site office','Travel',2400], ['Printer paper','Supplies',3150], ['Fan repair','Repairs',1800], ['Train tickets','Travel',8600], ['Toner cartridges','Supplies',7900], ['Roof patch','Repairs',14500], ['Hotel, two nights','Travel',5200], ['Folders and pens','Supplies',2600]];
+var P = [['Asha', 32000, 4000, 2000], ['Ravi', 27000, 3500, 0], ['Leela', 41000, 5200, 5000]];
+var led = document.getElementById('led'), bars = document.getElementById('bars'), tot = document.getElementById('tot'), slips = document.getElementById('slips');
+var i = 0, sum = {};
+function rs(n){ return '₹' + n.toLocaleString('en-IN'); }
+B.forEach(function(b){
+  var d = el('div', 'bar'), h = el('div'); h.append(el('span', '', b[0]), el('span'));
+  d.append(h, el('i')); bars.append(d);
+});
+function draw(){
+  var all = 0;
+  B.forEach(function(b, k){
+    var s = sum[b[0]] || 0, d = bars.children[k], v = Math.min(100, s / b[1] * 100); all += s;
+    d.style.setProperty('--v', v); d.classList.toggle('near', v >= 80);
+    d.querySelectorAll('span')[1].textContent = rs(s) + ' of ' + rs(b[1]);
+  });
+  tot.textContent = all ? 'Total so far: ' + rs(all) : 'No expenses yet';
+}
+function add(){
+  if (i === E.length) reset();
+  var e = E[i++]; sum[e[1]] = (sum[e[1]] || 0) + e[2];
+  var tr = el('tr'); tr.append(el('td', '', e[0]), el('td', '', rs(e[2]))); led.prepend(tr);
+  if (led.children.length > 5) led.lastChild.remove(); draw();
+}
+function reset(){ i = 0; sum = {}; led.textContent = ''; draw(); }
+function pay(){
+  slips.textContent = '';
+  P.forEach(function(p, k){
+    var c = el('div', 'ps'); c.style.setProperty('--d', k * .18 + 's'); c.append(el('b', '', p[0]));
+    [['Basic', p[1]], ['Allowance', p[2]], ['Loan repayment', 0 - p[3]], ['To pay', p[1] + p[2] - p[3]]].forEach(function(r){
+      var d = el('div'); d.append(el('span', '', r[0]), el('span', '', r[1] < 0 ? '−' + rs(-r[1]) : rs(r[1]))); c.append(d);
+    });
+    slips.append(c);
+  });
+}
+function hint(){ slips.textContent = ''; slips.append(el('p', 'status', 'Run payroll to create the slips.')); }
+document.getElementById('add').onclick = function(){ demo.run(async function(){ add(); }); };
+document.getElementById('pay').onclick = function(){ demo.run(async function(){ pay(); }); };
+draw(); hint();
+var demo = Demo(async function(sleep){
+  reset(); hint(); await sleep(500);
+  for (var k = 0; k < 7; k++){ add(); await sleep(850); }
+  await sleep(600); pay();
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fixed IP Gateway — Zarvatech</title>
+<meta name="description" content="Give each user their own fixed internet address from one shared server, and hold their traffic if that address fails.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B1020">
+<link rel="canonical" href="https://zarvatech.in/products/fixed-ip-gateway.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zarvatech">
+<meta property="og:title" content="Fixed IP Gateway — Zarvatech">
+<meta property="og:description" content="Give each user their own fixed internet address from one shared server, and hold their traffic if that address fails.">
+<meta property="og:url" content="https://zarvatech.in/products/fixed-ip-gateway.html">
+<meta property="og:image" content="https://zarvatech.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../products/product.css">
+<style>
+.net{position:relative;display:grid;gap:12px;margin:4px 0 22px}
+.net-h,.lane{display:grid;grid-template-columns:120px minmax(0,1fr) 132px minmax(0,1fr) 150px;align-items:center}
+.net-h{font-size:14px;color:var(--on-night-2)}
+.net-h span:nth-child(2){grid-column:3;text-align:center}.net-h span:nth-child(3){grid-column:5}
+.node{background:var(--night-2);border-radius:10px;padding:13px 14px;font-size:15px;white-space:nowrap}
+.node.ip{font-family:var(--mono);font-size:14px;transition:color .3s}
+.wire{position:relative;height:2px;background:var(--night-line);transition:background .3s}
+.wire i{position:absolute;left:0;top:-4px;width:100%;height:10px;animation:fly 1.5s linear infinite;animation-delay:var(--d,0s)}
+.wire i::before{content:"";position:absolute;left:-5px;width:10px;height:10px;border-radius:50%;background:var(--c)}
+@keyframes fly{from{transform:translateX(0)}to{transform:translateX(100%)}}
+.core{background:var(--night-3);text-align:center;font-size:14px;padding:13px 6px;color:var(--c);transition:.3s}
+.lane:nth-child(2) .core{border-radius:14px 14px 0 0}.lane:last-child .core{border-radius:0 0 14px 14px}
+.lane .core{margin:-6px 0;padding:19px 6px}
+.lane.bad .wire.o{background:repeating-linear-gradient(90deg,var(--bad) 0 8px,transparent 8px 16px)}
+.lane.bad .wire.o i{display:none}
+.lane.bad .core,.lane.bad .ip{color:var(--bad)}
+.lane.held .wire i{display:none}
+@media(max-width:640px){
+  .net-h,.lane{grid-template-columns:62px minmax(0,1fr) 74px minmax(0,1fr) 108px}
+  .node{padding:12px 8px;font-size:14px}.node.ip{font-size:12.5px;padding:13px 6px}.core{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="nav-bar" id="navBar">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="links">
+      <a href="../index.html#services">Services</a>
+      <a href="../work.html" class="active">Products</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#faq">FAQ</a>
+    </div>
+    <a class="btn btn-dark btn-sm" href="../index.html#contact">Start a project</a>
+  </nav>
+</div>
+<main class="wrap">
+  <header class="p-hero">
+    <a class="back" href="../work.html">← All products</a>
+    <h1>Fixed IP Gateway</h1>
+    <div><p class="say">Give each user their own fixed internet address from one shared server, and hold their traffic if that address fails.</p><div class="acts"><a class="btn btn-dark" href="#demo">Try the demo</a><a class="btn btn-line" href="mailto:info@zarvatech.in?subject=Fixed%20IP%20Gateway%20pilot">Ask about a pilot</a></div></div>
+  </header>
+
+  <section class="stage" id="demo" aria-label="Fixed IP Gateway concept demo">
+    <div class="stage-bar"><span><b>Concept demo.</b> Everything here is made-up data.</span><div class="ctl"><button class="chip" type="button" data-pause>Pause</button><button class="chip" type="button" data-replay>Replay</button></div></div>
+    <div class="stage-in">
+<div class="net" id="net"><div class="net-h"><span>Users</span><span>One server</span><span>Address used</span></div></div>
+<div class="cols">
+  <div><p class="lab">Test what happens when a route fails</p><div class="row-chips" id="brk"></div></div>
+  <div class="panel"><h2>Routing check</h2><ol class="log" id="log" aria-live="polite" style="min-height:150px;align-content:start"></ol></div>
+</div>
+    </div>
+    <p class="demo-note">This simulation runs in your browser to show the idea. It isn’t a finished product, and we would build yours from scratch.</p>
+  </section>
+
+  <section class="p-sec">
+    <h2 class="h2 reveal">How it would work</h2>
+    <ol class="how">
+      <li class="reveal"><h3>One address each</h3><p>Each user is tied to an address that you register with the outside service.</p></li>
+      <li class="reveal"><h3>One server</h3><p>Separate routes on a shared machine take the place of one server per user.</p></li>
+      <li class="reveal"><h3>Fail safely</h3><p>If a route breaks, that user’s traffic waits. It never leaves from someone else’s address.</p></li>
+    </ol>
+  </section>
+
+  <section class="p-sec two">
+    <div class="reveal"><h2 class="h2">What it can include</h2><ul><li>Regular checks on each route</li><li>Automatic repair of common faults</li><li>Alerts when a person is needed</li><li>A test report for every address</li></ul></div>
+    <div class="reveal"><h2 class="h2">What we’d settle first</h2><p style="margin-top:22px">We would first confirm that the outside service allows this setup. One shared server is also one point of failure, so we would agree on a backup plan with you.</p></div>
+  </section>
+
+  <section class="p-cta reveal">
+    <div><h2 class="h2">Start with a small pilot</h2><p>Tell us about your situation. We’ll reply with what a first version could cover, and put the scope, timeline and cost in writing before any work starts.</p></div>
+    <a class="btn btn-accent" href="mailto:info@zarvatech.in?subject=Fixed%20IP%20Gateway%20pilot">Email info@zarvatech.in</a>
+  </section>
+  <nav class="p-next" aria-label="More products"><a href="accounts-payroll.html">← Accounts &amp; Payroll</a><a href="multi-broker-desk.html">Multi-Broker Desk →</a></nav>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Zarvatech</a>
+    <div class="foot-links"><a href="../work.html">Products</a><a href="mailto:info@zarvatech.in">info@zarvatech.in</a><a href="https://wa.me/917008432240" target="_blank" rel="noopener">WhatsApp +91 70084 32240</a></div>
+    <span>© 2026 Zarvatech</span>
+  </div>
+</footer>
+<script src="../products/product.js"></script>
+<script>
+(function(){
+var C = ['#9AA2FF','#5FD39A','#F5B65B','#7FD3F0','#E7A6F0'], net = document.getElementById('net'), log = document.getElementById('log'), brk = document.getElementById('brk'), lanes = [];
+C.forEach(function(c, i){
+  var l = el('div', 'lane'), a = el('div', 'wire'), b = el('div', 'wire o'); l.style.setProperty('--c', c);
+  [a, b].forEach(function(w, k){ [0, 1].forEach(function(j){ var p = el('i'); p.style.setProperty('--d', -(i * .31 + j * .75 + k * .4) + 's'); w.append(p); }); });
+  l.append(el('div', 'node', 'User ' + (i + 1)), a, el('div', 'core', 'Route ' + (i + 1)), b, el('div', 'node ip', '203.0.113.' + (11 + i)));
+  net.append(l); lanes.push(l);
+  var bt = el('button', 'chip', 'Break route ' + (i + 1)); bt.type = 'button'; bt.onclick = function(){ demo.run(function(s){ return fail(i, s); }); }; brk.append(bt);
+});
+function note(t, cls){ var li = el('li'); li.append(el('time', '', '•'), el('span', cls || '', t)); log.append(li); if (log.children.length > 5) log.firstChild.remove(); }
+function clear(){ lanes.forEach(function(l){ l.classList.remove('bad', 'held'); }); log.textContent = ''; }
+async function fail(i, sleep){
+  clear(); var l = lanes[i];
+  note('Route ' + (i + 1) + ' stopped working', 't-bad'); l.classList.add('bad'); await sleep(1300);
+  note('User ' + (i + 1) + ' is held, so nothing leaves from the wrong address', 't-warn'); l.classList.add('held'); await sleep(1900);
+  note('Restoring the route'); await sleep(1500);
+  l.classList.remove('bad', 'held'); note('User ' + (i + 1) + ' is back on 203.0.113.' + (11 + i), 't-good');
+}
+note('All five users are on their own address', 't-good');
+var demo = Demo(async function(sleep){ clear(); note('All five users are on their own address', 't-good'); await sleep(3000); await fail(2, sleep); });
+})();
+</script>
+</body>
+</html>
